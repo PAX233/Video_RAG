@@ -1,6 +1,7 @@
 import config
 from modelscope import AutoProcessor,Qwen2_5_VLForConditionalGeneration
 from qwen_vl_utils import process_vision_info
+from sentence_transformers import SentenceTransformer
 
 device = config.DEVICE
 model_name = config.VL_MODEL
@@ -65,6 +66,15 @@ def extract_text_feature(path,query=None):
 
     return output_text[0]
 
+def normal(vector):
+    ss = float(sum(s**2 for s in vector))
+    return [float(s/ss) for s in vector]
+
+embedding_model = SentenceTransformer(config.EMBEDDING_MODEL)
+def extract_text_embeddings(text):
+    text_embeddings = embedding_model.encode([text], prompt_name = "query")[0]
+    return normal(text_embeddings)
+
 if __name__ == '__main__':
     path = 'data/学历.mp4'
     query = '这个视频是关于什么的'
@@ -72,4 +82,8 @@ if __name__ == '__main__':
 
     path = 'data/pokemon.jpeg'
     query = '这个图片是关于什么的'
-    print(extract_text_feature(path,query))
+    text = extract_text_feature(path,query)
+    print(text)
+
+    embeddings = extract_text_embeddings(text)
+    print(embeddings)
