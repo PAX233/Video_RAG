@@ -1,0 +1,1 @@
+- QwenVL部分，视频默认mp4格式，可以在QwenVL_text中修改视频类型判定
