@@ -9,8 +9,6 @@ from pydub import AudioSegment
 
 inference_pipeline = pipeline(task = Tasks.auto_speech_recognition, model = config.AUDIO_MODEL)
 
-audio_path = './tmp/audio.wav'
-
 def extract_audio(video_path, audio_path):
     video = moviepy.VideoFileClip(video_path)
 
@@ -46,7 +44,7 @@ def audio_to_text(input_file: str, segment_length: int = 15, overlap: int = 0):
         # segment_count += 1
     return res
 
-def extract_audio_text(video_path, audio_path = audio_path):
+def extract_audio_text(video_path, audio_path = './tmp/audio.wav'):
     extract_audio(video_path, audio_path)
     res = audio_to_text(audio_path)
     return res
@@ -61,7 +59,7 @@ if __name__ == '__main__':
     print(res)
     print('音频转文字完成')
 
-    res = extract_audio_text(video_path, audio_path)
+    res = extract_audio_text(video_path)
     print(res)
     print('音频转文字完成')
 

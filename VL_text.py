@@ -72,6 +72,7 @@ def normal(vector):
 
 embedding_model = SentenceTransformer(config.EMBEDDING_MODEL)
 def extract_text_embeddings(text):
+    # 获取文字特征
     text_embeddings = embedding_model.encode([text], prompt_name = "query")[0]
     return normal(text_embeddings)
 
